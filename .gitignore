@@ -1,0 +1,9 @@
+# Ignore CLion build folders
+cmake-build-*/
+.idea/
+
+# Ignore compiled executables and objects
+*.exe
+*.out
+*.o
+*.obj
