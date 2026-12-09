@@ -5,7 +5,8 @@
 #include <fstream>
 #include <algorithm>
 #include <map>
-#include <iomanip> 
+#include <iomanip>
+#include <climits>
 
 void printHelp() {
     std::cout << "\n======================================================\n";
