@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Smoke test the README example
+        run: |
+          printf 'SET R1C1 10\nSET R1C2 R1C1 * 2\nSET R1C1 7\nPRINT VAL R1C2\nEXIT\n' | ./build/spreadsheet | grep -q "Value: 14"
