@@ -68,9 +68,12 @@ long long RangeFuncNode::evaluate(const SpreadsheetEngine& engine, int myRow, in
     int cMin = std::min(start.c, end.c), cMax = std::max(start.c, end.c);
 
     long long sum = 0, count = 0, minV = LLONG_MAX, maxV = LLONG_MIN;
+    auto& mutableEngine = const_cast<SpreadsheetEngine&>(engine);
 
     for (int r = rMin; r <= rMax; ++r) {
         for (int c = cMin; c <= cMax; ++c) {
+            // Track every cell in the range so this one recalculates when any of them change.
+            mutableEngine.registerDependency(myRow, myCol, r, c);
             if (!engine.getCellExpression(r, c).empty()) {
                 long long val = engine.getCellValue(r, c);
                 sum += val; count++;

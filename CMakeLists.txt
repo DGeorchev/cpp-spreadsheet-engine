@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
 
-
 project(SpreadsheetEngine CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -8,15 +7,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(include)
 
-add_executable(spreadsheet src/main.cpp
-        include/Exceptions.h
+add_library(engine STATIC
         src/core/Spreadsheet.cpp
-        include/Lexer.h
         src/core/Lexer.cpp
-        include/AST.h
         src/core/AST.cpp
-        include/Parser.h
         src/core/Parser.cpp
-        include/CommandHandler.h
         src/core/CommandHandler.cpp
 )
+
+add_executable(spreadsheet src/main.cpp)
+target_link_libraries(spreadsheet engine)
+
+enable_testing()
+add_executable(tests tests/tests.cpp)
+target_link_libraries(tests engine)
+add_test(NAME engine_tests COMMAND tests)
